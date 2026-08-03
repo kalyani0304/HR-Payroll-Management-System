@@ -1,0 +1,203 @@
+2026-08-03T15:14:50.351+05:30  INFO 24508 --- [main] com.hrpayroll.HrPayrollApplication       : Starting HrPayrollApplication using Java 17.0.8 with PID 24508 (C:\Users\Admin\Desktop\HR backend\target\classes started by Admin in C:\Users\Admin\Desktop\HR backend)
+2026-08-03T15:14:50.357+05:30 DEBUG 24508 --- [main] com.hrpayroll.HrPayrollApplication       : Running with Spring Boot v3.3.2, Spring v6.1.11
+2026-08-03T15:14:50.364+05:30  INFO 24508 --- [main] com.hrpayroll.HrPayrollApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-08-03T15:14:51.736+05:30  INFO 24508 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-08-03T15:14:51.845+05:30  INFO 24508 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 99 ms. Found 7 JPA repository interfaces.
+2026-08-03T15:14:52.616+05:30  INFO 24508 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-08-03T15:14:52.635+05:30  INFO 24508 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-08-03T15:14:52.636+05:30  INFO 24508 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.26]
+2026-08-03T15:14:52.727+05:30  INFO 24508 --- [main] o.a.c.c.C.[.[localhost].[/api/v1]        : Initializing Spring embedded WebApplicationContext
+2026-08-03T15:14:52.727+05:30  INFO 24508 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2111 ms
+2026-08-03T15:14:52.886+05:30  INFO 24508 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-08-03T15:14:52.958+05:30  INFO 24508 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.2.Final
+2026-08-03T15:14:53.000+05:30  INFO 24508 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-08-03T15:14:53.451+05:30  INFO 24508 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-08-03T15:14:53.499+05:30  INFO 24508 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-08-03T15:14:53.791+05:30  INFO 24508 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@126675fd
+2026-08-03T15:14:53.794+05:30  INFO 24508 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-08-03T15:14:53.873+05:30  WARN 24508 --- [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-08-03T15:14:55.522+05:30  INFO 24508 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-08-03T15:14:55.620+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    create table attendance (
+        id bigint not null auto_increment,
+        check_in time(6),
+        check_out time(6),
+        created_at datetime(6),
+        date date not null,
+        status enum ('ABSENT','HALF_DAY','LATE','PRESENT') not null,
+        updated_at datetime(6),
+        employee_id bigint not null,
+        primary key (id)
+    ) engine=InnoDB
+2026-08-03T15:14:55.716+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    create table departments (
+        id bigint not null auto_increment,
+        code varchar(255) not null,
+        created_at datetime(6),
+        description varchar(255),
+        name varchar(255) not null,
+        updated_at datetime(6),
+        primary key (id)
+    ) engine=InnoDB
+2026-08-03T15:14:55.756+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    create table employees (
+        id bigint not null auto_increment,
+        created_at datetime(6),
+        date_of_birth date,
+        email varchar(255) not null,
+        first_name varchar(255) not null,
+        gender varchar(255),
+        hire_date date not null,
+        job_title varchar(255),
+        last_name varchar(255) not null,
+        phone varchar(255),
+        profile_image varchar(255),
+        salary decimal(38,2) not null,
+        status enum ('ACTIVE','INACTIVE','TERMINATED') not null,
+        updated_at datetime(6),
+        department_id bigint,
+        user_id bigint,
+        primary key (id)
+    ) engine=InnoDB
+2026-08-03T15:14:55.795+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    create table leave_balances (
+        id bigint not null auto_increment,
+        allocated integer not null,
+        created_at datetime(6),
+        leave_type enum ('CASUAL','MATERNITY','PATERNITY','SICK','UNPAID') not null,
+        updated_at datetime(6),
+        used integer not null,
+        year integer not null,
+        employee_id bigint not null,
+        primary key (id)
+    ) engine=InnoDB
+2026-08-03T15:14:55.830+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    create table leaves (
+        id bigint not null auto_increment,
+        created_at datetime(6),
+        end_date date not null,
+        leave_type enum ('CASUAL','MATERNITY','PATERNITY','SICK','UNPAID') not null,
+        reason varchar(255),
+        start_date date not null,
+        status enum ('APPROVED','PENDING','REJECTED') not null,
+        updated_at datetime(6),
+        approved_by bigint,
+        employee_id bigint not null,
+        primary key (id)
+    ) engine=InnoDB
+2026-08-03T15:14:55.853+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    create table payrolls (
+        id bigint not null auto_increment,
+        base_salary decimal(38,2) not null,
+        bonus decimal(38,2),
+        created_at datetime(6),
+        deductions decimal(38,2),
+        net_salary decimal(38,2) not null,
+        paid_date date,
+        pay_period_end date not null,
+        pay_period_start date not null,
+        payslip_path varchar(255),
+        status enum ('PAID','PENDING') not null,
+        tax decimal(38,2),
+        updated_at datetime(6),
+        employee_id bigint not null,
+        primary key (id)
+    ) engine=InnoDB
+2026-08-03T15:14:55.887+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    create table users (
+        id bigint not null auto_increment,
+        created_at datetime(6),
+        is_active bit,
+        password varchar(255) not null,
+        refresh_token varchar(255),
+        refresh_token_expiry datetime(6),
+        role enum ('ROLE_ADMIN','ROLE_EMPLOYEE','ROLE_HR') not null,
+        updated_at datetime(6),
+        username varchar(255) not null,
+        primary key (id)
+    ) engine=InnoDB
+2026-08-03T15:14:55.917+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    alter table attendance 
+       drop index UK1pmfeo7o0nrp1m7r33von8gt6
+2026-08-03T15:14:55.936+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    alter table attendance 
+       add constraint UK1pmfeo7o0nrp1m7r33von8gt6 unique (employee_id, date)
+2026-08-03T15:14:55.970+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    alter table departments 
+       drop index UKl7tivi5261wxdnvo6cct9gg6t
+2026-08-03T15:14:55.976+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    alter table departments 
+       add constraint UKl7tivi5261wxdnvo6cct9gg6t unique (code)
+2026-08-03T15:14:55.995+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    alter table departments 
+       drop index UKj6cwks7xecs5jov19ro8ge3qk
+2026-08-03T15:14:55.998+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    alter table departments 
+       add constraint UKj6cwks7xecs5jov19ro8ge3qk unique (name)
+2026-08-03T15:14:56.019+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    alter table employees 
+       drop index UKj9xgmd0ya5jmus09o0b8pqrpb
+2026-08-03T15:14:56.026+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    alter table employees 
+       add constraint UKj9xgmd0ya5jmus09o0b8pqrpb unique (email)
+2026-08-03T15:14:56.047+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    alter table employees 
+       drop index UKj2dmgsma6pont6kf7nic9elpd
+2026-08-03T15:14:56.050+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    alter table employees 
+       add constraint UKj2dmgsma6pont6kf7nic9elpd unique (user_id)
+2026-08-03T15:14:56.101+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    alter table leave_balances 
+       drop index UKfxdutn7t8kpxy9h6mo5jn522f
+2026-08-03T15:14:56.141+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    alter table leave_balances 
+       add constraint UKfxdutn7t8kpxy9h6mo5jn522f unique (employee_id, leave_type, year)
+2026-08-03T15:14:56.218+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    alter table users 
+       drop index UKr43af9ap4edm43mmtq01oddj6
+2026-08-03T15:14:56.229+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    alter table users 
+       add constraint UKr43af9ap4edm43mmtq01oddj6 unique (username)
+2026-08-03T15:14:56.299+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    alter table attendance 
+       add constraint FKb48lmkou5j4rvde9sr88bqgjw 
+       foreign key (employee_id) 
+       references employees (id)
+2026-08-03T15:14:56.390+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    alter table employees 
+       add constraint FKgy4qe3dnqrm3ktd76sxp7n4c2 
+       foreign key (department_id) 
+       references departments (id)
+2026-08-03T15:14:56.476+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    alter table employees 
+       add constraint FK69x3vjuy1t5p18a5llb8h2fjx 
+       foreign key (user_id) 
+       references users (id)
+2026-08-03T15:14:56.571+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    alter table leave_balances 
+       add constraint FKmvepkwsegu6bt3ps5rfh1dx92 
+       foreign key (employee_id) 
+       references employees (id)
+2026-08-03T15:14:56.647+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    alter table leaves 
+       add constraint FKint5fpow1feeia02qf338mge9 
+       foreign key (approved_by) 
+       references employees (id)
+2026-08-03T15:14:56.728+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    alter table leaves 
+       add constraint FK6kwhuq11saeyki0nc54elfap2 
+       foreign key (employee_id) 
+       references employees (id)
+2026-08-03T15:14:56.793+05:30 DEBUG 24508 --- [main] org.hibernate.SQL                        : 
+    alter table payrolls 
+       add constraint FKiyfp8uysuhgfkod3xcdhjm7qf 
+       foreign key (employee_id) 
+       references employees (id)
+2026-08-03T15:14:56.862+05:30  INFO 24508 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-08-03T15:14:57.223+05:30 DEBUG 24508 --- [main] c.h.security.JwtAuthenticationFilter     : Filter 'jwtAuthenticationFilter' configured for use
+2026-08-03T15:14:57.321+05:30  INFO 24508 --- [main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-08-03T15:14:57.829+05:30  INFO 24508 --- [main] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-08-03T15:14:57.831+05:30  WARN 24508 --- [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used for username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider.
+2026-08-03T15:14:58.155+05:30  WARN 24508 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-08-03T15:14:58.854+05:30  INFO 24508 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/api/v1'
+2026-08-03T15:14:58.864+05:30  INFO 24508 --- [main] com.hrpayroll.HrPayrollApplication       : Started HrPayrollApplication in 9.239 seconds (process running for 11.284)
